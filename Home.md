@@ -1,415 +1,220 @@
-<html><head></head><body><h1>뉴썸 - 클라우드 인프라 및 IaC 위키</h1>
-<p><a href="https://claude.ai/chat/%EC%97%AC%EA%B8%B0%EC%97%90_%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C_URL_%EC%82%BD%EC%9E%85">운영 환경 대시보드</a>
-<a href="https://claude.ai/chat/%EC%97%AC%EA%B8%B0%EC%97%90_IaC_%EB%A0%88%ED%8F%AC_URL_%EC%82%BD%EC%9E%85">인프라 레포지토리</a></p>
-<h2>목차</h2>
-<ul>
-<li><a href="https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B0%9C%EC%9A%94">인프라 개요</a></li>
-<li><a href="https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8">아키텍처 다이어그램</a></li>
-<li><a href="https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#iac-%EA%B5%AC%EC%84%B1">IaC 구성</a></li>
-<li><a href="https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95">환경 설정</a></li>
-<li><a href="https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#%EB%B0%B0%ED%8F%AC-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8">배포 파이프라인</a></li>
-<li><a href="https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EB%B0%8F-%EC%95%8C%EB%A6%BC">모니터링 및 알림</a></li>
-<li><a href="https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#dr%EC%9E%AC%ED%95%B4-%EB%B3%B5%EA%B5%AC-%EA%B3%84%ED%9A%8D">DR(재해 복구) 계획</a></li>
-<li><a href="https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#%EB%A6%AC%EC%86%8C%EC%8A%A4-%EA%B4%80%EB%A6%AC">리소스 관리</a></li>
-<li><a href="https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#%EB%B3%B4%EC%95%88-%EA%B7%9C%EC%A0%95-%EC%A4%80%EC%88%98">보안 규정 준수</a></li>
-<li><a href="https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#%EB%B9%84%EC%9A%A9-%EC%B5%9C%EC%A0%81%ED%99%94">비용 최적화</a></li>
-<li><a href="https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85">트러블 슈팅</a></li>
-</ul>
-<h2>인프라 개요</h2>
-<h3>클라우드 제공자 및 지역</h3>
+# 🌩️ Cloud Infrastructure Wiki
 
-제공자 | 주요 리전 | 보조 리전 | 용도
--- | -- | -- | --
-AWS | ap-northeast-2 | us-west-2 | 프로덕션 환경
-AWS | ap-northeast-1 | - | 스테이징 환경
-GCP | asia-northeast3 | - | 백업 저장소
+이 위키는 프로젝트의 클라우드 인프라, CI/CD, IaC, 보안 및 운영 관련 전반적인 내용을 문서화한 공간입니다. 각 섹션은 실제 구성 시 참고할 수 있도록 다이어그램, 도구, 정책 등을 포함하고 있습니다.
 
-</body></html># 프로젝트 이름 - 클라우드 인프라 및 IaC 위키
+---
 
-[[운영 환경 대시보드](https://claude.ai/chat/%EC%97%AC%EA%B8%B0%EC%97%90_%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C_URL_%EC%82%BD%EC%9E%85)](여기에_대시보드_URL_삽입)
+## 📐 01. 아키텍처 개요
 
-[[인프라 레포지토리](https://claude.ai/chat/%EC%97%AC%EA%B8%B0%EC%97%90_IaC_%EB%A0%88%ED%8F%AC_URL_%EC%82%BD%EC%9E%85)](여기에_IaC_레포_URL_삽입)
+### 시스템 구성도
 
-## 목차
-- [[인프라 개요](https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B0%9C%EC%9A%94)](#인프라-개요)
-- [[아키텍처 다이어그램](https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8)](#아키텍처-다이어그램)
-- [[IaC 구성](https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#iac-%EA%B5%AC%EC%84%B1)](#iac-구성)
-- [[환경 설정](https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95)](#환경-설정)
-- [[배포 파이프라인](https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#%EB%B0%B0%ED%8F%AC-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8)](#배포-파이프라인)
-- [[모니터링 및 알림](https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EB%B0%8F-%EC%95%8C%EB%A6%BC)](#모니터링-및-알림)
-- [[DR(재해 복구) 계획](https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#dr%EC%9E%AC%ED%95%B4-%EB%B3%B5%EA%B5%AC-%EA%B3%84%ED%9A%8D)](#dr재해-복구-계획)
-- [[리소스 관리](https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#%EB%A6%AC%EC%86%8C%EC%8A%A4-%EA%B4%80%EB%A6%AC)](#리소스-관리)
-- [[보안 규정 준수](https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#%EB%B3%B4%EC%95%88-%EA%B7%9C%EC%A0%95-%EC%A4%80%EC%88%98)](#보안-규정-준수)
-- [[비용 최적화](https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#%EB%B9%84%EC%9A%A9-%EC%B5%9C%EC%A0%81%ED%99%94)](#비용-최적화)
-- [[트러블 슈팅](https://claude.ai/chat/63d01c62-a030-4f17-8199-a15c2a67c45d#%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85)](#트러블-슈팅)
-
-## 인프라 개요
-
-### 클라우드 제공자 및 지역
-
-| 제공자 | 주요 리전 | 보조 리전 | 용도 |
-| --- | --- | --- | --- |
-| AWS | ap-northeast-2 | us-west-2 | 프로덕션 환경 |
-| AWS | ap-northeast-1 | - | 스테이징 환경 |
-| GCP | asia-northeast3 | - | 백업 저장소 |
-
-### 주요 서비스 구성
-
-| 서비스 | 버전/타입 | 목적 | 비용 예상 |
-| --- | --- | --- | --- |
-| EKS | 1.28 | 컨테이너 오케스트레이션 | $XXX/월 |
-| RDS | MySQL 8.0 | 데이터베이스 | $XXX/월 |
-| S3 | - | 정적 자산 저장 | $XXX/월 |
-| CloudFront | - | CDN | $XXX/월 |
-| VPC | - | 네트워크 격리 | $XXX/월 |
-
-### 인프라 버전 관리 정책
-
-- IaC 코드는 버전별로 태그를 부여하며, 주요 변경 사항이 있을 경우 v1.x.x 형식으로 버전을 증가시킵니다.
-- 프로덕션 환경은 항상 테스트된 안정적인 버전만 적용합니다.
-- 모든 변경 사항은 PR 및 승인 과정을 거쳐야 합니다.
-
-## 아키텍처 다이어그램
-
-### 전체 아키텍처
-
-![전체 아키텍처 다이어그램](여기에_다이어그램_이미지_URL_삽입)
+- 모놀리식 → 마이크로서비스 전환 고려
+- VPC, 서브넷, NAT, 인터넷 게이트웨이 구성
+- Bastion Host / Load Balancer / DB / Object Storage 등
 
 ### 네트워크 구성
 
-![네트워크 다이어그램](https://sungjunbuckettest.s3.ap-northeast-2.amazonaws.com/network_diagram.png)
+- Public / Private Subnet 분리
+- 서브넷 간 라우팅 정책 정의
+- 보안 그룹 / NACL 구성
 
-### VPC 구성
+### 서비스 흐름
 
-| 구성 요소 | 프로덕션 | 스테이징 | 개발 |
-| --- | --- | --- | --- |
-| VPC 이름 | prod-main-vpc | staging-main-vpc | dev-main-vpc |
-| VPC CIDR | 10.0.0.0/16 | 10.1.0.0/16 | 10.2.0.0/16 |
-| 가용 영역 | 3개 (a, b, c) | 2개 (a, b) | 1개 (a) |
-| 퍼블릭 서브넷 | prod-public-subnet-1a (10.0.0.0/20)<br>prod-public-subnet-1b (10.0.16.0/20)<br>prod-public-subnet-1c (10.0.32.0/20) | staging-public-subnet-1a (10.1.0.0/20)<br>staging-public-subnet-1b (10.1.16.0/20) | dev-public-subnet-1a (10.2.0.0/20) |
-| 프라이빗 서브넷 (앱) | prod-app-subnet-1a (10.0.64.0/20)<br>prod-app-subnet-1b (10.0.80.0/20)<br>prod-app-subnet-1c (10.0.96.0/20) | staging-app-subnet-1a (10.1.64.0/20)<br>staging-app-subnet-1b (10.1.80.0/20) | dev-app-subnet-1a (10.2.64.0/20) |
-| 프라이빗 서브넷 (데이터) | prod-data-subnet-1a (10.0.128.0/20)<br>prod-data-subnet-1b (10.0.144.0/20)<br>prod-data-subnet-1c (10.0.160.0/20) | staging-data-subnet-1a (10.1.128.0/20)<br>staging-data-subnet-1b (10.1.144.0/20) | dev-data-subnet-1a (10.2.128.0/20) |
-| NAT 게이트웨이 | prod-nat-1a, prod-nat-1b, prod-nat-1c | staging-nat-1a, staging-nat-1b | dev-nat-1a |
-| 인터넷 게이트웨이 | prod-igw | staging-igw | dev-igw |
-| Transit Gateway | prod-tgw (tgw-prod-01) | staging-tgw (tgw-stage-01) | 미연결 |
-| VPC 엔드포인트 | prod-s3-endpoint, prod-dynamodb-endpoint,<br>prod-ecr-endpoint, prod-logs-endpoint | staging-s3-endpoint, staging-dynamodb-endpoint,<br>staging-ecr-endpoint | dev-s3-endpoint |
+1. 사용자가 Load Balancer 접근
+2. 서비스는 컨테이너 내부로 라우팅
+3. 백엔드는 RDS 및 외부 API 호출
+4. 결과는 캐시 or 직접 응답
 
-### VPC 네트워크 흐름
+---
 
-```
-┌────────────────────┐            ┌────────────────────┐
-│   인터넷 게이트웨이   │◄──────────►│    퍼블릭 서브넷     │
-└──────────┬─────────┘            └─────────┬──────────┘
-           │                                │
-           │                                ▼
-           │                      ┌───────────────────┐
-           │                      │   NAT 게이트웨이    │
-           │                      └─────────┬─────────┘
-           │                                │
-           ▼                                ▼
-┌───────────────────┐            ┌────────────────────┐
-│ Transit Gateway   │◄──────────►│  프라이빗 서브넷(앱)  │
-└───────────────────┘            └─────────┬──────────┘
-                                           │
-                                           ▼
-                                 ┌────────────────────┐
-                                 │프라이빗 서브넷(데이터)│
-                                 └────────────────────┘
-```
+## 🧪 02. 환경 구성
 
-### 보안 아키텍처
+### 환경 구분
 
-![보안 아키텍처 다이어그램](여기에_보안_아키텍처_이미지_URL_삽입)
+| 환경      | 목적         | 특징                     |
+|-----------|--------------|--------------------------|
+| Dev       | 개발용       | 자유로운 실험 가능       |
+| Staging   | 테스트       | 운영 환경과 유사         |
+| Prod      | 실제 서비스  | 고가용성, 보안 최우선    |
 
-### 서비스 아키텍처
+### 환경별 리소스 예시
 
-![서비스 아키텍처 다이어그램](여기에_서비스_아키텍처_이미지_URL_삽입)
+- S3 버킷: `myapp-dev-*`, `myapp-stg-*`, `myapp-prod-*`
+- EKS 클러스터: `eks-dev`, `eks-stg`, `eks-prod`
+- DB 인스턴스: 스테이징은 RDS 테스트 클래스 사용
 
-### 리소스 구성도
+---
 
-| 리소스 | 프로덕션 | 스테이징 | 개발 |
-| --- | --- | --- | --- |
-| **컴퓨팅** |  |  |  |
-| EKS 클러스터 | prod-eks-cluster (v1.28) | staging-eks-cluster (v1.28) | dev-eks-cluster (v1.28) |
-| EKS 노드 그룹 | prod-eks-workers (m5.xlarge, 8-16대) | staging-eks-workers (m5.large, 4-8대) | dev-eks-workers (t3.medium, 2대) |
-| EC2 (배스천 호스트) | prod-bastion-host (c5.xlarge) | staging-bastion-host (c5.large) | dev-bastion-host (t3.small) |
-| EC2 (관리 서버) | prod-admin-server (c5.xlarge, 3대) | staging-admin-server (c5.large, 1대) | dev-admin-server (t3.small, 1대) |
-| Lambda 함수 | prod-data-processor<br>prod-notifications<br>prod-auth-service<br>(그 외 17개) | staging-data-processor<br>staging-notifications<br>staging-auth-service<br>(그 외 12개) | dev-data-processor<br>dev-notifications<br>dev-auth-service<br>(그 외 12개) |
-| **데이터베이스** |  |  |  |
-| RDS 기본 클러스터 | prod-main-db (db.r5.2xlarge, 다중 AZ) | staging-main-db (db.r5.large, 다중 AZ) | dev-main-db (db.t3.medium, 단일 AZ) |
-| RDS 분석용 클러스터 | prod-analytics-db (db.r5.2xlarge) | - | - |
-| ElastiCache | prod-redis-cluster (cache.r5.large, 3노드) | staging-redis (cache.r5.large, 2노드) | dev-redis (cache.t3.medium, 1노드) |
-| DynamoDB 테이블 | prod-sessions<br>prod-config<br>prod-cache | staging-sessions<br>staging-config<br>staging-cache | dev-sessions<br>dev-config<br>dev-cache |
-| **스토리지** |  |  |  |
-| S3 버킷 | prod-static-assets<br>prod-user-uploads<br>prod-logs<br>prod-backups<br>prod-artifacts | staging-static-assets<br>staging-user-uploads<br>staging-logs | dev-static-assets<br>dev-user-uploads<br>dev-logs |
-| EBS 볼륨 | prod-app-vol (gp3, 500GB)<br>prod-data-vol (io2, 1TB) | staging-app-vol (gp3, 200GB)<br>staging-data-vol (gp3, 500GB) | dev-app-vol (gp2, 100GB) |
-| **네트워킹** |  |  |  |
-| ALB | prod-external-alb<br>prod-internal-alb | staging-alb | dev-alb |
-| CloudFront | prod-cf-main<br>prod-cf-assets | staging-cf | - |
-| Route53 | prod.example.com<br>api.prod.example.com | staging.example.com<br>api.staging.example.com | dev.example.local |
-| **보안** |  |  |  |
-| WAF | prod-waf (활성화) | staging-waf (활성화) | - |
-| Shield | prod-shield (표준) | staging-shield (표준) | - |
-| GuardDuty | prod-guard-duty (활성화) | staging-guard-duty (활성화) | - |
-| KMS 키 | prod-ebs-key<br>prod-rds-key<br>prod-s3-key | staging-ebs-key<br>staging-rds-key | dev-key |
+## 🚀 03. 배포 전략 및 CI/CD
 
-### 리소스 확장 계획
-
-- **프로덕션**: 피크 시간 동안 EKS 노드 16대까지 자동 확장 (prod-eks-workers-scaling-policy)
-- **스테이징**: 필요 시 EKS 노드 8대까지 수동 확장 (staging-eks-scaling-request 티켓 필요)
-- **개발**: 고정 리소스 (필요 시 dev-resource-request 티켓으로 수동 증설)
-
-## IaC 구성
-
-### 사용 기술 스택
-
-| 도구 | 버전 | 용도 |
-| --- | --- | --- |
-| Terraform | 1.5.x | 클라우드 인프라 프로비저닝 |
-| AWS CDK | 2.x | AWS 특화 리소스 관리 |
-| Ansible | 2.15.x | 서버 구성 관리 |
-| Packer | 1.9.x | 이미지 생성 자동화 |
-| Helm | 3.12.x | Kubernetes 리소스 관리 |
-
-### 디렉토리 구조
+### 파이프라인 개요
 
 ```
-/
-├── terraform/
-│   ├── modules/
-│   │   ├── networking/
-│   │   ├── compute/
-│   │   ├── database/
-│   │   └── security/
-│   ├── environments/
-│   │   ├── prod/
-│   │   ├── staging/
-│   │   └── dev/
-│   └── README.md
-├── ansible/
-│   ├── roles/
-│   ├── inventories/
-│   └── playbooks/
-├── packer/
-│   ├── base-images/
-│   └── application-images/
-├── helm/
-│   ├── charts/
-│   └── values/
-└── scripts/
-    ├── bootstrap/
-    └── utilities/
+개발자 → Git Push
+         ↓
+ GitHub Actions → 도커 빌드 & 이미지 Push
+         ↓
+     Helm 변경 → GitOps Repo 반영
+         ↓
+       Argo CD 자동 Sync
 ```
 
-### 모듈 설명
+### GitHub Actions
 
-| 모듈 | 설명 | 의존성 |
-| --- | --- | --- |
-| networking | VPC, 서브넷, 게이트웨이 구성 | 없음 |
-| compute | EKS, EC2, Auto Scaling 구성 | networking |
-| database | RDS, DynamoDB 등 데이터 저장소 | networking, security |
-| security | IAM, 보안 그룹, KMS 등 보안 설정 | networking |
+- `.github/workflows/deploy.yml`
+- 주요 단계: Lint → Test → Build → Push → Notify
 
-## 환경 설정
+### Argo CD
 
-### 개발 환경 요구사항
+- App of Apps 패턴 사용
+- 자동/수동 Sync 제어
+- Health Check 기반 롤백
 
-- AWS CLI v2.x
-- Terraform v1.5.x 이상
-- kubectl v1.26.x 이상
-- Docker v24.x 이상
-- AWS IAM 권한: 최소 요구 권한 목록 [링크]
+### 배포 전략
 
-### 로컬 개발 환경 설정
+- **Staging**: 롤링 배포
+- **Production**: 블루그린 or 카나리
 
-```bash
-# 필수 도구 설치 (macOS 예시)
-brew install terraform aws-cli kubectl helm
+---
 
-# AWS 프로필 설정
-aws configure --profile project-name-dev
+## 📦 04. Docker 및 컨테이너 관리
 
-# 레포지토리 클론
-git clone https://github.com/your-org/infrastructure-repo.git
-cd infrastructure-repo
+### Dockerfile 표준
 
-# 초기화
-make init ENV=dev
+- 멀티 스테이지 빌드
+- 취약점 스캔: Trivy, Grype
+
+### 이미지 관리
+
+- 레지스트리: AWS ECR or GitHub Packages
+- 태깅 정책: `latest`, `dev-<hash>`, `release-<ver>`
+
+### 실행환경
+
+- EKS + Helm + ArgoCD 연동
+- 리소스 제한: CPU/Memory 설정 명확히
+
+---
+
+## 🏗️ 05. IaC 및 Terraform
+
+### 디렉토리 구조 예시
+
+```
+terraform/
+├── modules/
+│   ├── vpc/
+│   └── eks/
+├── environments/
+│   ├── dev/
+│   └── prod/
+└── backend.tf
 ```
 
-### 환경별 변수 관리
+### 모듈화 전략
 
-- .tfvars 파일을 환경별로 분리하여 관리
-- 민감한 정보는 AWS Secrets Manager 또는 HashiCorp Vault에 저장
-- CI/CD 파이프라인에서는 환경 변수를 통해 안전하게 주입
+- 재사용 가능한 공통 모듈 구성
+- `locals` / `outputs` 활용
 
-## 배포 파이프라인
+### 상태 관리
 
-### CI/CD 파이프라인 구성
+- 원격 backend: S3 + DynamoDB
+- 환경별 workspace 사용
 
-![CI/CD 다이어그램](여기에_CICD_다이어그램_이미지_URL_삽입)
+---
 
-### 배포 단계
+## 🩺 06. 모니터링 및 관측성
 
-1. **코드 푸시**: 개발자가 코드를 푸시하고 PR 생성
-2. **Terraform 유효성 검증**: terraform validate, terraform plan
-3. **보안 검사**: tfsec, checkov를 통한 코드 스캔
-4. **승인 단계**: 인프라 변경 사항에 대한 수동 승인
-5. **적용**: terraform apply 실행
-6. **검증**: 인프라 Health Check, 연결성 테스트
-7. **알림**: 배포 완료 또는 실패 알림
+### 주요 도구
 
-### 롤백 전략
+| 목적        | 도구              |
+|-------------|-------------------|
+| Metrics     | Prometheus, CloudWatch |
+| Logs        | Loki, EFK stack   |
+| Tracing     | Tempo, Jaeger     |
 
-- **자동 롤백**: 배포 실패 시 이전 상태로 자동 롤백
-- **수동 롤백**: terraform state 관리를 통한 수동 롤백 절차
-- **스냅샷 기반 복구**: 중요 인프라의 정기적 스냅샷 생성
+### 알림 시스템
 
-## 모니터링 및 알림
+- Slack 연동
+- AlertManager 룰 정의
 
-### 모니터링 도구
+---
 
-| 도구 | 용도 | 대시보드 URL |
-| --- | --- | --- |
-| CloudWatch | AWS 리소스 모니터링 | [링크] |
-| Prometheus | Kubernetes 모니터링 | [링크] |
-| Grafana | 시각화 대시보드 | [링크] |
-| ElasticSearch | 로그 분석 | [링크] |
+## 🔒 07. 보안 설계
 
-### 주요 알림 설정
+### IAM 정책
 
-| 알림 유형 | 임계값 | 대응 담당자 | 대응 절차 |
-| --- | --- | --- | --- |
-| CPU 사용량 | 80% 이상 | Platform 팀 | [링크] |
-| 메모리 사용량 | 90% 이상 | Platform 팀 | [링크] |
-| 디스크 공간 | 85% 이상 | Platform 팀 | [링크] |
-| 오류율 | 5% 이상 | 개발팀 | [링크] |
-| 보안 이벤트 | 심각도 HIGH | 보안팀 | [링크] |
+- 최소 권한 원칙 (Least Privilege)
+- Role 기반 접근 제어 (RBAC)
 
-### 로깅 전략
+### Secrets 관리
 
-- **중앙 집중식 로깅**: ELK 스택 또는 CloudWatch Logs
-- **로그 보존 정책**: 운영 로그 30일, 보안 로그 1년
-- **로그 익명화**: PII 데이터 자동 마스킹
+- AWS Secrets Manager or SOPS
+- GitHub Actions에 Mask 처리
 
-## DR(재해 복구) 계획
+### 네트워크 보안
 
-### RPO 및 RTO 목표
+- 보안 그룹 제한
+- DB 접근은 Bastion Host 통해서만
 
-| 환경 | RPO | RTO | 전략 |
-| --- | --- | --- | --- |
-| 프로덕션 | 1시간 | 4시간 | 멀티 리전 |
-| 스테이징 | 24시간 | 24시간 | 스냅샷 복구 |
-| 개발 | N/A | N/A | 재구축 |
+---
 
-### 재해 복구 절차
+## 💥 08. 재해 복구 및 백업
 
-1. **상황 평가**: 장애 범위 및 영향 평가
-2. **DR 선언**: DR 계획 개시 결정
-3. **인프라 복구**: 보조 리전에 인프라 프로비저닝 (Terraform)
-4. **데이터 복구**: 최신 백업에서 데이터 복원
-5. **서비스 검증**: 기능 및 성능 테스트
-6. **트래픽 전환**: DNS 또는 로드 밸런서를 통한 트래픽 전환
-7. **알림**: 이해관계자에게 상황 공유
+### 복구 전략
 
-### DR 테스트 일정
+- RTO: 1시간 내
+- RPO: 5분 내
 
-- 분기별 테이블탑 연습
-- 반기별 전체 DR 시뮬레이션
-- 연간 비즈니스 연속성 계획 리뷰
+### 백업 구성
 
-## 리소스 관리
+- RDS 자동 백업
+- S3 버전 관리 + 수명 주기 정책
+- Terraform 상태파일 주기적 백업
 
-### 리소스 할당 정책
+### 시나리오 예시
 
-| 환경 | CPU | 메모리 | 스토리지 | 네트워크 |
-| --- | --- | --- | --- | --- |
-| 프로덕션 | Auto-scaling | Auto-scaling | GP3 | 전용 VPC |
-| 스테이징 | 제한적 Auto-scaling | 제한적 Auto-scaling | GP2 | 공유 VPC |
-| 개발 | 고정 할당 | 고정 할당 | GP2 | 공유 VPC |
+- DB 장애 → 스냅샷 복원 후 재연결
+- 리전 장애 → DR 리전에 템플릿 기반 재구성
 
-### 리소스 태깅 전략
+---
 
-| 태그 키 | 용도 | 예시 |
-| --- | --- | --- |
-| Project | 프로젝트 식별 | project:servicename |
-| Environment | 환경 구분 | env:production |
-| Owner | 담당 팀/개인 | owner:platform-team |
-| Cost-Center | 비용 센터 | cost-center:12345 |
-| Terraform | Terraform 관리 여부 | terraform:true |
+## 🛠️ 09. 운영 가이드
 
-### 리소스 수명 주기 관리
+### 신규 서비스 배포
 
-- **개발 환경**: 비사용 시간에 자동 종료 (비용 절감)
-- **임시 환경**: 최대 7일 후 자동 삭제
-- **테스트 데이터**: 90일 후 자동 정리
+1. GitHub PR 생성
+2. 리뷰 및 머지
+3. CI → CD 파이프라인 자동 실행
 
-## 보안 규정 준수
+### 인프라 변경 절차
 
-### 규정 준수 표준
+- Terraform 변경 PR → `plan` 결과 확인 → 머지 후 `apply`
 
-| 표준 | 범위 | 검증 주기 | 담당자 |
-| --- | --- | --- | --- |
-| ISO 27001 | 전체 인프라 | 연간 | 보안팀 |
-| GDPR | 개인정보 처리 시스템 | 반기 | 법무팀, 보안팀 |
-| PCI DSS | 결제 관련 시스템 | 분기 | 결제팀, 보안팀 |
+### 장애 대응
 
-### 보안 스캔 및 감사
+- Prometheus Alert → Slack
+- `kubectl logs` + `describe`로 1차 확인
+- 필요 시 롤백
 
-- **인프라 코드 보안 스캔**: 매 PR 시 tfsec, checkov 실행
-- **취약점 스캔**: 주간 자동 스캔
-- **침투 테스트**: 분기별 수행
-- **권한 감사**: 월간 IAM 권한 검토
+---
 
-### 비밀 관리
+## 🧰 10. 사용 도구 및 버전
 
-- HashiCorp Vault 또는 AWS Secrets Manager 사용
-- **자동 로테이션**: 90일마다 자동 갱신
-- **긴급 자격 증명 로테이션 절차** [링크]
+| 도구         | 버전      | 설명                          |
+|--------------|-----------|-------------------------------|
+| Terraform    | 1.6.x     | IaC 구성                      |
+| Helm         | 3.x       | Kubernetes 패키징             |
+| Argo CD      | 2.x       | GitOps CD                     |
+| GitHub Actions | 최신     | CI / 릴리스 자동화           |
+| Prometheus   | 2.x       | 모니터링 시스템               |
+| Grafana      | 9.x       | 시각화 대시보드               |
+| Trivy        | 최신      | 컨테이너 이미지 보안 스캔    |
 
-## 비용 최적화
+---
 
-### 비용 모니터링
+## 📎 참고 링크
 
-| 도구 | 용도 | 대시보드 |
-| --- | --- | --- |
-| AWS Cost Explorer | 월간 비용 추적 | [링크] |
-| CloudHealth | 리소스 최적화 제안 | [링크] |
-| 자체 비용 대시보드 | 팀별/서비스별 비용 할당 | [링크] |
-
-### 비용 최적화 전략
-
-- 예약 인스턴스/Savings Plans 활용
-- Auto-scaling 기반 수요 대응
-- 개발/테스트 환경의 야간/주말 자동 종료
-- S3 Intelligent-Tiering 및 수명 주기 정책
-- EBS 볼륨 크기 최적화 및 gp3 활용
-
-### 비용 보고 및 할당
-
-- 주간 비용 리포트 자동 생성
-- 월간 비용 검토 회의
-- 팀/서비스별 비용 할당을 위한 태그 전략
-
-## 트러블 슈팅
-
-### 일반적인 문제 해결 가이드
-
-- [[네트워크 연결성 문제 해결](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크)
-- [[Terraform 상태 파일 충돌 해결](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크)
-- [[EKS 클러스터 액세스 문제](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크)
-- [[로드 밸런서 타임아웃 이슈](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크)
-
-### 주요 트러블 슈팅 사례
-
-- [[프로덕션 환경 장애 사례 #1: DB 연결 실패](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크)
-- [[배포 파이프라인 장애: Terraform 상태 파일 손상](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크)
-- [[보안 인시던트 대응: 비인가 액세스 시도](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크)
-
-### 긴급 연락처
-
-| 팀 | 담당자 | 연락처 | 비상 연락 채널 |
-| --- | --- | --- | --- |
-| 인프라 팀 | 이름 | 이메일/전화 | Slack #인프라-긴급 |
-| 보안 팀 | 이름 | 이메일/전화 | Slack #보안-인시던트 |
-| 클라우드 제공자 | AWS 기술지원 | 계정 번호 | AWS Support 포털 |
+- [Argo CD 공식 문서](https://argo-cd.readthedocs.io/)
+- [Terraform 베스트 프랙티스](https://developer.hashicorp.com/terraform)
+- [GitHub Actions 문서](https://docs.github.com/actions)
